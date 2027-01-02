@@ -11,7 +11,7 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://greanchikchik.github.io/TAITETO/">
 <link rel="icon" type="image/png" sizes="512x512" href="https://greanchikchik.github.io/TAITETO/taiteto-icon.png">
-<link rel="shortcut icon" href="https://greanchikchik.github.io/TAITETO/favicon.ico" type="image/x-icon">
+<link rel="shortcut icon" href="https://greanchikchik.github.io/TAITETO/favicon.ico" type="x-icon">
 <link rel="apple-touch-icon" href="https://greanchikchik.github.io/TAITETO/taiteto-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
@@ -26,7 +26,6 @@
 <meta name="twitter:title" content="タイテト（TAITETO）">
 <meta name="twitter:description" content="無料で遊べるタイピングゲーム、タイテト。日本語のお題を入力してCPUに挑戦しよう！">
 <meta name="twitter:image" content="https://greanchikchik.github.io/TAITETO/typeris-ogp.png">
-
 
 <script type="application/ld+json">
 {
@@ -44,7 +43,6 @@
 }
 </script>
 
-<!-- Google Search Console -->
 <meta name="google-site-verification" content="MIOQKohjiX26ru_2YLPwD84V-E94dD-nJdwOpsgzkhA">
 
 <style>
@@ -202,7 +200,7 @@ body.tension-critical .player-shell{animation:shellTremor .14s steps(2) infinite
 dialog{border:3px solid #aaa1d5;border-radius:0;background:#1a2639;color:#fff;width:min(740px,94vw);max-height:86vh;padding:0;box-shadow:8px 8px 0 #090817;z-index:60}
 dialog::backdrop{background:#050912cc}
 .dlg-head{padding:12px 16px;border-bottom:2px solid #40516b;display:flex;justify-content:space-between;align-items:center}
-.dlg-body{padding:14px;overflow:auto;max-height:68vh}
+.dlg-body{padding:14px;overflow:auto;max-height:72vh}
 .field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;color:#b7c4d8}
 .field input,.field textarea{background:#0e1725;border:2px solid #465a77;padding:8px;color:#fff;width:100%}
 .muted{color:var(--muted);font-size:12px}
@@ -234,7 +232,7 @@ dialog::backdrop{background:#050912cc}
 .menu-btn.primary{border-color:#ffe45c;background:#4c2b64}
 .menu-btn:disabled{opacity:.58;cursor:not-allowed}
 
-.pixel-dialog{width:min(620px,94vw);background:linear-gradient(145deg,#211d50,#10102a);border:5px solid #a69ae8;box-shadow:9px 9px #080718;color:#fff8d8}
+.pixel-dialog{width:min(660px,94vw);background:linear-gradient(145deg,#211d50,#10102a);border:5px solid #a69ae8;box-shadow:9px 9px #080718;color:#fff8d8}
 .pixel-dialog::backdrop{background:rgba(3,3,15,.82);backdrop-filter:blur(2px)}
 .dialog-title{font-size:clamp(20px,4vw,30px);text-align:center;color:#ffe45c;text-shadow:3px 3px #9d3156;margin:0 0 14px}
 .setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -300,7 +298,9 @@ body.tutorial-solo .player.cpu{display:none}
 }
 .drum-item.back-tier{color:#ff9aa8}
 .drum-item.back-tier.active{color:#ffe45c;text-shadow:0 0 8px rgba(255,82,104,.9)}
-.card-canvas-wrap{display:flex;justify-content:center;margin:10px 0}
+.card-edit-row{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.card-edit-row input{flex:1;min-width:180px;background:#0e1725;border:2px solid #7770a8;padding:8px 10px;color:#fff8d8}
+.card-canvas-wrap{display:flex;justify-content:center;margin:8px 0}
 #clearCardCanvas{max-width:100%;height:auto;border:3px solid var(--gold);box-shadow:5px 5px 0 #080718;background:#14122b}
 
 .environment-footer{position:relative;z-index:3;max-width:1040px;margin:24px auto 16px;padding:16px 18px;border:2px solid #7770a8;background:#17152b;color:#c5c0df;font-size:12px;line-height:1.8;text-shadow:none}
@@ -333,7 +333,7 @@ body.tutorial-solo .player.cpu{display:none}
       <button class="menu-btn primary" id="homeCpu"><span>▶ CPU対戦</span></button>
       <button class="menu-btn" id="homeFriend" disabled aria-disabled="true"><span>♟ フレンド対戦（実装予定）</span></button>
       <button class="menu-btn" id="homeTutorial"><span>▣ チュートリアル</span></button>
-      <button class="menu-btn" id="homeCard" type="button"><span>★ クリアカード</span></button>
+      <button class="menu-btn" id="homeCard" type="button"><span>★ プレイヤーカード</span></button>
       <button class="menu-btn" id="homeFeedback" type="button"><span>✉ お問い合わせ</span></button>
       <button class="menu-btn" id="homeSettings" type="button"><span>♪ サウンド設定</span></button>
     </div>
@@ -534,20 +534,24 @@ body.tutorial-solo .player.cpu{display:none}
         <kbd class="keycap">Space</kbd>
       </button>
       <button class="secondary-action" id="resultHomeBtn">ホームへ戻る</button>
-      <button class="result-share" id="resultShareBtn" type="button" hidden>𝕏で共有</button>
+      <button class="result-share" id="resultShareBtn" type="button" hidden>結果を共有する</button>
     </div>
   </div>
 </dialog>
 
 <dialog id="cardDlg" class="pixel-dialog">
   <div class="dlg-head">
-    <strong>クリアカード</strong>
+    <strong>プレイヤーカード</strong>
     <button type="button" id="closeCardBtn">とじる</button>
   </div>
   <div class="dlg-body">
+    <div class="card-edit-row">
+      <input id="nicknameInput" type="text" maxlength="16" placeholder="ニックネームを入力（例：まるまる）">
+      <button type="button" id="saveNicknameBtn">名前を保存</button>
+    </div>
     <p id="cardIdLine" class="muted" style="text-align:center;margin:0"></p>
     <div class="card-canvas-wrap">
-      <canvas id="clearCardCanvas" width="600" height="360"></canvas>
+      <canvas id="clearCardCanvas" width="640" height="384"></canvas>
     </div>
     <div class="setup-actions">
       <button class="big-action" id="downloadCardBtn" type="button">PNG保存</button>
@@ -609,7 +613,7 @@ function clamp01(v){return Math.max(0,Math.min(1,v));}
 
 const AudioEngine={
   ctx:null,master:null,busDry:null,busWet:null,noiseBuffer:null,
-  bgmEnabled:true,seEnabled:true,volumeLevel:1,bgmTimer:null,step:0,tempoMs:150,
+  bgmEnabled:true,seEnabled:true,volumeLevel:1,bgmTimer:null,step:0,tempoMs:150,bgmToken:0,currentLv:25,
   ensure(){
     if(!this.ctx){
       const AC=window.AudioContext||window.webkitAudioContext;
@@ -634,12 +638,21 @@ const AudioEngine={
     if(this.ctx.state==="suspended")this.ctx.resume().catch(()=>{});
   },
   setVolumeLevel(v){
-    this.volumeLevel=v;
-    if(this.master&&this.ctx)this.master.gain.setTargetAtTime(v,this.ctx.currentTime,0.02);
+    this.volumeLevel=Math.max(0,Math.min(1,v));
+    if(this.master&&this.ctx)this.master.gain.setTargetAtTime(this.volumeLevel,this.ctx.currentTime,0.02);
+  },
+  bgmPresetForLevel(lv=25){
+    const n=Number(lv)||25;
+    if(n>=91)return{semi:7,tempoScale:0.84,bassVol:0.048,padVol:0.015,cutoff:1350};
+    if(n>=76)return{semi:5,tempoScale:0.89,bassVol:0.045,padVol:0.014,cutoff:1220};
+    if(n>=61)return{semi:3,tempoScale:0.94,bassVol:0.044,padVol:0.013,cutoff:1100};
+    if(n>=41)return{semi:2,tempoScale:0.97,bassVol:0.043,padVol:0.012,cutoff:1020};
+    if(n>=21)return{semi:0,tempoScale:1.0,bassVol:0.042,padVol:0.012,cutoff:950};
+    return{semi:0,tempoScale:1.08,bassVol:0.038,padVol:0.011,cutoff:860};
   },
   synth({freq=440,endFreq=null,dur=0.14,atk=0.006,type="sine",vol=0.05,delay=0,cutoff=3600,detune=0,wet=0}){
-    if(!this.ctx)return;
-    const t=this.ctx.currentTime+delay;
+    if(!this.ctx||this.ctx.state==="closed")return;
+    const t=Math.max(this.ctx.currentTime,this.ctx.currentTime+delay);
     const osc=this.ctx.createOscillator(),filter=this.ctx.createBiquadFilter(),gain=this.ctx.createGain();
     osc.type=type;osc.detune.setValueAtTime(detune,t);osc.frequency.setValueAtTime(freq,t);
     if(endFreq!==null)osc.frequency.exponentialRampToValueAtTime(Math.max(20,endFreq),t+dur);
@@ -652,13 +665,14 @@ const AudioEngine={
     osc.start(t);osc.stop(t+dur+0.04);
   },
   noise({dur=0.06,vol=0.04,delay=0,hp=900,lp=4500,wet=0}){
-    if(!this.ctx||!this.noiseBuffer)return;
-    const t=this.ctx.currentTime+delay;
+    if(!this.ctx||!this.noiseBuffer||this.ctx.state==="closed")return;
+    const t=Math.max(this.ctx.currentTime,this.ctx.currentTime+delay);
     const src=this.ctx.createBufferSource();src.buffer=this.noiseBuffer;
     const hpF=this.ctx.createBiquadFilter();hpF.type="highpass";hpF.frequency.value=hp;
     const lpF=this.ctx.createBiquadFilter();lpF.type="lowpass";lpF.frequency.value=lp;
     const gain=this.ctx.createGain();
-    gain.gain.setValueAtTime(Math.max(0.0002,vol),t);gain.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    gain.gain.setValueAtTime(0.0001,t);gain.gain.linearRampToValueAtTime(Math.max(0.0002,vol),t+0.002);
+    gain.gain.exponentialRampToValueAtTime(0.0001,t+dur);
     src.connect(hpF);hpF.connect(lpF);lpF.connect(gain);gain.connect(this.busDry);
     if(wet>0){const wg=this.ctx.createGain();wg.gain.value=wet;gain.connect(wg);wg.connect(this.busWet);}
     src.start(t);src.stop(t+dur+0.03);
@@ -697,28 +711,37 @@ const AudioEngine={
       [392,349.23,311.13,261.63].forEach((f,i)=>this.synth({freq:f,endFreq:f*0.94,dur:0.34,atk:0.008,type:"triangle",vol:0.11,delay:i*0.16,cutoff:1600,wet:0.2}));
     }
   },
-  startBgm(fallMs=4000){
+  startBgm(fallMs=4000,lv=this.currentLv){
     this.stopBgm();
+    this.currentLv=lv;
     if(!this.bgmEnabled||this.volumeLevel<=0)return;
     this.ensure();
+    const token=++this.bgmToken;
+    const preset=this.bgmPresetForLevel(lv);
+    const ratio=Math.pow(2,preset.semi/12);
     const chords=[[146.83,220,293.66],[116.54,174.61,233.08],[130.81,196,261.63],[98.0,146.83,196]];
     const bass=[73.42,0,73.42,146.83,58.27,0,58.27,116.54,65.41,0,65.41,130.81,49.0,0,49.0,98.0];
-    this.setBgmSpeed(fallMs);
+    this.setBgmSpeed(fallMs,lv);
     const tickBgm=()=>{
-      if(!this.bgmEnabled||!this.ctx)return;
+      if(token!==this.bgmToken||!this.bgmEnabled||!this.ctx)return;
       const i=this.step%32,chord=chords[Math.floor(i/8)%chords.length],stepMs=this.tempoMs,durSec=stepMs/1000;
       if(i%8===0){
-        chord.forEach((f,idx)=>this.synth({freq:f,dur:durSec*7.5,atk:0.25,type:"sawtooth",vol:0.012,cutoff:950,detune:(idx-1)*8,wet:0.55}));
+        chord.forEach((f,idx)=>this.synth({freq:f*ratio,dur:durSec*7.5,atk:0.25,type:"sawtooth",vol:preset.padVol,cutoff:preset.cutoff,detune:(idx-1)*8,wet:0.55}));
       }
       const ba=bass[i%bass.length];
-      if(ba)this.synth({freq:ba*(fallMs<1800?1.5:1),dur:durSec*1.05,atk:0.006,type:"triangle",vol:0.042,cutoff:680,wet:0.05});
+      if(ba)this.synth({freq:ba*ratio*(fallMs<1800?1.5:1),dur:durSec*1.05,atk:0.006,type:"triangle",vol:preset.bassVol,cutoff:680,wet:0.05});
       this.step++;
       this.bgmTimer=setTimeout(tickBgm,stepMs);
     };
     tickBgm();
   },
-  setBgmSpeed(fallMs){this.tempoMs=Math.round(150*Math.max(0.55,Math.min(1.08,fallMs/4000)));},
-  stopBgm(){if(this.bgmTimer){clearTimeout(this.bgmTimer);this.bgmTimer=null;}}
+  setBgmSpeed(fallMs,lv=this.currentLv){
+    this.currentLv=lv;
+    const preset=this.bgmPresetForLevel(lv);
+    const base=150*Math.max(0.55,Math.min(1.08,fallMs/4000));
+    this.tempoMs=Math.round(base*preset.tempoScale);
+  },
+  stopBgm(){this.bgmToken++;if(this.bgmTimer){clearTimeout(this.bgmTimer);this.bgmTimer=null;}}
 };
 const SFX={play(n){AudioEngine.playSe(n);}};
 
@@ -895,8 +918,8 @@ function startBattle(){
   if(!game.cpu.fall)spawn(game.cpu);
   $("youCharaImg").src=mascotDataUrl("open",charaColorKey);
   $("cpuCharaImg").src=mascotDataUrl("open","sky");
-  $("feedback").textContent="";
-  SFX.play("start");AudioEngine.startBgm(game.fallMs);
+  $("feedback").textContent="直接入力でスタート";
+  SFX.play("start");AudioEngine.startBgm(game.fallMs,cpuLevelNum);
   if(tick)clearInterval(tick);tick=setInterval(loop,50);render();
 }
 function togglePause(){if(!game?.running)return;if(!game.paused){pauseStartedAt=performance.now();game.paused=true;AudioEngine.stopBgm();$("pauseDlg").showModal();}else resumeGame();}
@@ -906,7 +929,7 @@ function resumeGame(){
   for(const side of [game.you,game.cpu])if(side.garbageStunUntil)side.garbageStunUntil+=pausedFor;
   hitFreezeUntil+=pausedFor;game.paused=false;game.start=Date.now()-game.elapsed;
   if($("pauseDlg").open)$("pauseDlg").close();
-  if(AudioEngine.bgmEnabled)AudioEngine.startBgm(game.fallMs);
+  if(AudioEngine.bgmEnabled)AudioEngine.startBgm(game.fallMs,cpuLevelNum);
 }
 function spawn(side){
   let item;
@@ -935,7 +958,7 @@ function updateActiveGarbage(key,now=performance.now()){
 
   if(!s.garbageStunUntil){
     s.garbageStunUntil=now+stunMs;
-    if(key==="you"&&tutorial.active)$("feedback").textContent="おじゃま硬直中…相殺だ！";
+    if(key==="you")$("feedback").textContent="おじゃま硬直中…相殺だ！";
     return true;
   }
 
@@ -943,12 +966,12 @@ function updateActiveGarbage(key,now=performance.now()){
     s.stack.shift();
     if(s.stack[0]?.garbage){
       s.garbageStunUntil=now+stunMs;
-      if(key==="you"&&tutorial.active)$("feedback").textContent="おじゃま解除中…";
+      if(key==="you")$("feedback").textContent="おじゃま解除中…";
       return true;
     }
     s.garbageStunUntil=0;
     if(!s.fall)spawn(s);
-    if(key==="you"){if(tutorial.active)$("feedback").textContent="おじゃま解除！";SFX.play("clear");}
+    if(key==="you"){$("feedback").textContent="おじゃま解除！";SFX.play("clear");}
     return false;
   }
   return true;
@@ -997,7 +1020,7 @@ function loop(){
   game.elapsed=Date.now()-game.start;
   const warmElapsed=Math.max(0,game.elapsed-8000);
   const nextMs=Math.max(700,4000-Math.floor(warmElapsed/8000)*250);
-  if(nextMs!==game.fallMs){game.fallMs=nextMs;BgTetris.setFallMs(nextMs);AudioEngine.setBgmSpeed(nextMs);SFX.play("speedup");}
+  if(nextMs!==game.fallMs){game.fallMs=nextMs;BgTetris.setFallMs(nextMs);AudioEngine.setBgmSpeed(nextMs,cpuLevelNum);SFX.play("speedup");}
   for(const key of ["you","cpu"]){
     if(key==="cpu"&&tutorial.active&&tutorial.step<5)continue;
     updateActiveGarbage(key);
@@ -1013,7 +1036,7 @@ function loop(){
 function validPrefix(item,typed){return item.romas.some(r=>r.startsWith(typed))||(typed.endsWith("n")&&item.romas.some(r=>r.startsWith(typed.slice(0,-1)+"nn")));}
 function missItem(side,item,who){
   SFX.play("miss");side.miss++;item.missCount=(item.missCount||0)+1;side.ren=0;
-  if(who==="you"&&!tutorial.active)$("feedback").textContent=`MISS ${side.miss}`;
+  if(who==="you")$("feedback").textContent=`MISS ${item.missCount}/3`;
   $(who+"Panel").classList.add("hit");setTimeout(()=>$(who+"Panel").classList.remove("hit"),280);
   if(item.missCount>=3){
     side.stack.shift();
@@ -1055,7 +1078,6 @@ function clearItem(s,who,targetIdx=0){
     s.stack.shift();
   }
   s.ren++;s.maxRen=Math.max(s.maxRen,s.ren);
-  if(who==="you"&&!tutorial.active)$("feedback").textContent=`REN ${s.ren}`;
   s.score+=10+Math.min(s.ren,60);s.atk++;
   if(who==="you"&&(s.ren===10||s.ren===25||s.ren===50)){
     const el=$("renMilestone");if(el){el.textContent=s.ren+" REN!";el.classList.remove("show");void el.offsetWidth;el.classList.add("show");}
@@ -1070,7 +1092,7 @@ function clearItem(s,who,targetIdx=0){
     const totalCanceled=pendingCancel+stackCanceled;
     if(totalCanceled>0){
       didOffset=true;
-      if(who==="you"&&tutorial.active)$("feedback").textContent=`相殺！おじゃま -${totalCanceled}`;
+      if(who==="you")$("feedback").textContent=`相殺！おじゃま -${totalCanceled}`;
     }
     if(rem>0){const target=who==="you"?"cpu":"you";game[target].pending+=rem;if(who==="you")SFX.play("attack");}
   }
@@ -1187,13 +1209,24 @@ function cpuAct(dt){
   if(item.typed.length>=targetRoma.length)clearItem(s,"cpu",target.index);
 }
 function loadStats(){
-  try{const d=JSON.parse(safeStorageGet("ren_stats_v18")||"{}")||{};return{played:d.played||0,cpuBestRen:d.cpuBestRen||0,levelClears:d.levelClears||{},maxClearLv:d.maxClearLv||0};}
-  catch{return{played:0,cpuBestRen:0,levelClears:{},maxClearLv:0};}
+  try{
+    const d=JSON.parse(safeStorageGet("ren_stats_v18")||"{}")||{};
+    return{
+      played:d.played||0,
+      wins:d.wins||0,
+      bestScore:d.bestScore||0,
+      cpuBestRen:d.cpuBestRen||0,
+      levelClears:d.levelClears||{},
+      maxClearLv:d.maxClearLv||0
+    };
+  }catch{return{played:0,wins:0,bestScore:0,cpuBestRen:0,levelClears:{},maxClearLv:0};}
 }
 function saveStats(winner){
   const st=loadStats();
   st.played=(st.played||0)+1;
   if(!tutorial.active&&winner==="you"){
+    st.wins=(st.wins||0)+1;
+    st.bestScore=Math.max(st.bestScore||0,game.you.score||0);
     st.cpuBestRen=Math.max(st.cpuBestRen||0,game.you.maxRen);
     const k=String(cpuLevelNum);
     st.levelClears[k]=(st.levelClears[k]||0)+1;
@@ -1222,8 +1255,8 @@ function endGame(winner){
   $("resultVerdict").textContent=wasTutorial?(winner==="you"?"練習クリア！":"練習失敗！"):(winner==="you"?"タイテト 勝利！":"タイテト 敗北…");
   $("resultScore").textContent=game.you.score;$("resultRen").textContent=game.you.maxRen;$("resultMiss").textContent=game.you.miss;
   const resultSentence=winner==="you"
-    ? `CPU LEVEL ${cpuLevelNum} クリア！`
-    : `CPU LEVEL ${cpuLevelNum} に挑戦しました。次の勝利を目指そう！`;
+    ? `タイテトでCPU LEVEL ${cpuLevelNum}に勝利！スコアは${game.you.score}点、最大RENは${game.you.maxRen}、ミスは${game.you.miss}回。あなたもこの記録を超えられる？`
+    : `CPU LEVEL ${cpuLevelNum}に挑戦。スコアは${game.you.score}点、最大RENは${game.you.maxRen}、ミスは${game.you.miss}回。次こそ勝利を目指そう！`;
   const summaryEl=$("resultSummary");if(summaryEl)summaryEl.textContent=wasTutorial?"練習おつかれさま！":resultSentence;
   const shareBtn=$("resultShareBtn");if(shareBtn)shareBtn.hidden=!(winner==="you"&&!wasTutorial);
   const st=loadStats();
@@ -1393,7 +1426,7 @@ function goHome(){
   AudioEngine.stopBgm();if(game)game.running=false;
   ["setupDlg","pauseDlg","resultDlg"].forEach(id=>{if($(id).open)$(id).close();});
   $("battleMain").classList.add("hidden");$("homeScreen").classList.remove("hidden");document.body.classList.add("home-open");
-  const hs=loadStats();$("homeRecord").textContent=`通算 ${hs.played||0}戦 ／ 最高 ${hs.cpuBestRen||0} REN`;
+  const hs=loadStats();$("homeRecord").textContent=`${getNickname()} ／ 通算 ${hs.played||0}戦 ／ 最高 ${hs.cpuBestRen||0} REN`;
 }
 function enterBattle(){
   $("homeScreen").classList.add("hidden");$("battleMain").classList.remove("hidden");document.body.classList.remove("home-open");
@@ -1428,56 +1461,101 @@ function applyCharaColor(key,animate=false){
   if(animate){const hm=$("homeMascotImg");hm.classList.remove("mascot-pop");void hm.offsetWidth;hm.classList.add("mascot-pop");SFX.play("slotStop");}
 }
 
+function getNickname(){
+  const raw=(safeStorageGet("taiteto_nickname_v1")||"").trim();
+  return raw||"プレイヤー";
+}
+function setNickname(name){
+  const clean=(name||"").trim().slice(0,16)||"プレイヤー";
+  safeStorageSet("taiteto_nickname_v1",clean);
+  const hs=loadStats();
+  $("homeRecord").textContent=`${clean} ／ 通算 ${hs.played||0}戦 ／ 最高 ${hs.cpuBestRen||0} REN`;
+  return clean;
+}
+function computeRankInfo(d,clearedCount){
+  const maxLv=d.maxClearLv||0;
+  if(maxLv>=CPU_MAX_LV||(d.levelClears?.[String(CPU_MAX_LV)]||0)>0)return{rank:"SS",title:"MAX MASTER",col:"#fff3a1"};
+  if(maxLv>=91||clearedCount>=70)return{rank:"S",title:"GOD CHALLENGER",col:"#ffe45c"};
+  if(maxLv>=76||clearedCount>=45)return{rank:"A",title:"MASTER",col:"#ff5268"};
+  if(maxLv>=51||clearedCount>=25)return{rank:"B",title:"HARD STRIKER",col:"#ff9f2e"};
+  if(maxLv>=21||clearedCount>=8)return{rank:"C",title:"REN RUNNER",col:"#72d6ff"};
+  return{rank:"D",title:"ROOKIE",col:"#8cff8c"};
+}
+
 function drawClearCard(){
   const canvas=$("clearCardCanvas");if(!canvas)return;
   const ctx=canvas.getContext("2d");if(!ctx)return;
   let pid=safeStorageGet("typeris_player_id_v1");
   if(!pid){pid="TYP-"+Math.random().toString(36).slice(2,6).toUpperCase();safeStorageSet("typeris_player_id_v1",pid);}
+  const nickname=getNickname();
   const d=loadStats(),lc=d.levelClears||{},maxLv=d.maxClearLv||0;
+  let clearedCount=0;
+  for(let lv=1;lv<=CPU_MAX_LV;lv++)if((lc[String(lv)]||0)>0)clearedCount++;
   const isMaxCleared=maxLv>=CPU_MAX_LV||(lc[String(CPU_MAX_LV)]||0)>0;
-  $("cardIdLine").textContent=`ID: ${pid} ／ 通算 ${d.played}戦 ／ 最高 ${d.cpuBestRen} REN${isMaxCleared?" ／ ★ MAX制覇！":""}`;
+  const rankInfo=computeRankInfo(d,clearedCount);
+  const winRate=d.played>0?Math.round((d.wins||0)/d.played*100):0;
+  const pal=CHARA_COLORS[charaColorKey]||CHARA_COLORS.green;
+
+  $("cardIdLine").textContent=`ID: ${pid} ／ ランク ${rankInfo.rank}（${rankInfo.title}） ／ 突破 ${clearedCount}/${CPU_MAX_LV}`;
   ctx.clearRect(0,0,canvas.width,canvas.height);
 
+  const grad=ctx.createLinearGradient(0,0,canvas.width,canvas.height);
   if(isMaxCleared){
-    const grad=ctx.createLinearGradient(0,0,canvas.width,canvas.height);
-    grad.addColorStop(0,"#5c4308");
-    grad.addColorStop(0.5,"#9b7414");
-    grad.addColorStop(1,"#3b2904");
-    ctx.fillStyle=grad;
-    ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.strokeStyle="#fff3a1";ctx.lineWidth=8;
-    ctx.strokeRect(12,12,canvas.width-24,canvas.height-24);
-    ctx.strokeStyle="#ffe45c";ctx.lineWidth=2;
-    ctx.strokeRect(20,20,canvas.width-40,canvas.height-40);
+    grad.addColorStop(0,"#5c4308");grad.addColorStop(0.5,"#9b7414");grad.addColorStop(1,"#3b2904");
   }else{
-    ctx.fillStyle=maxLv>=91?"#241908":"#15132b";
-    ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.strokeStyle=maxLv>=91?"#ffe45c":"#8c7ed0";ctx.lineWidth=8;
-    ctx.strokeRect(12,12,canvas.width-24,canvas.height-24);
+    grad.addColorStop(0,"#24204f");grad.addColorStop(1,"#111026");
   }
+  ctx.fillStyle=grad;ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.strokeStyle=isMaxCleared?"#fff3a1":pal.stroke;ctx.lineWidth=6;
+  ctx.strokeRect(10,10,canvas.width-20,canvas.height-20);
 
-  ctx.fillStyle=isMaxCleared?"#fffbe0":"#ffe45c";
-  ctx.font="bold 28px 'Courier New', monospace";
-  ctx.fillText(isMaxCleared?"TAITETO GOLD CLEAR CARD":"TAITETO CLEAR CARD",40,68,520);
-  ctx.fillStyle=isMaxCleared?"#ffe885":"#c5c0df";
-  ctx.font="bold 14px 'Courier New', monospace";
+  // 左上：まるまるアイコン
+  ctx.fillStyle=pal.bg;ctx.fillRect(28,28,88,88);
+  ctx.strokeStyle=pal.stroke;ctx.lineWidth=3;ctx.strokeRect(28,28,88,88);
+  ctx.fillStyle=pal.body;ctx.beginPath();ctx.arc(72,76,28,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#181633";ctx.fillRect(56,66,8,10);ctx.fillRect(80,66,8,10);
+  ctx.fillStyle="#ff5268";ctx.fillRect(64,84,16,6);
+
+  // 名前・ランク
+  ctx.fillStyle="#fff8d8";ctx.font="bold 30px 'Courier New', monospace";
+  ctx.fillText(nickname,132,66,330);
+  ctx.fillStyle="#c5c0df";ctx.font="bold 13px 'Courier New', monospace";
+  ctx.fillText(`ID: ${pid}  |  COLOR: ${pal.label}`,132,96,330);
+
+  ctx.fillStyle=rankInfo.col;ctx.font="bold 36px 'Courier New', monospace";
+  ctx.textAlign="right";ctx.fillText(rankInfo.rank,608,68);
+  ctx.font="bold 13px 'Courier New', monospace";ctx.fillText(rankInfo.title,608,94);
+  ctx.textAlign="left";
+
+  // 実力サマリー4枚
   const maxLabel=isMaxCleared?"MAX":(maxLv?`LV.${maxLv}`:"-");
-  ctx.fillText(`MAX CLEAR: ${maxLabel}   BEST REN: ${d.cpuBestRen}   PLAY: ${d.played}`,40,104,520);
+  const kpis=[
+    {label:"MAX CLEAR",val:maxLabel,col:"#ffe45c"},
+    {label:"BEST REN",val:`${d.cpuBestRen} REN`,col:"#8cff8c"},
+    {label:"WIN RATE",val:`${winRate}% (${d.wins||0}/${d.played})`,col:"#72d6ff"},
+    {label:"BEST SCORE",val:String(d.bestScore||0),col:"#ff9aa8"}
+  ];
+  kpis.forEach((k,i)=>{
+    const x=28+i*148,y=132;
+    ctx.fillStyle="rgba(16,15,34,0.88)";ctx.fillRect(x,y,140,66);
+    ctx.strokeStyle="#6f67a8";ctx.lineWidth=2;ctx.strokeRect(x,y,140,66);
+    ctx.fillStyle="#c5c0df";ctx.font="bold 11px 'Courier New', monospace";ctx.fillText(k.label,x+10,y+22,120);
+    ctx.fillStyle=k.col;ctx.font="bold 18px 'Courier New', monospace";ctx.fillText(k.val,x+10,y+50,120);
+  });
 
+  // ティア別クリア状況
   const tiers=[
     {name:"EASY",range:[1,20],side:"表",col:"#8cff8c"},{name:"NORMAL",range:[21,40],side:"表",col:"#72d6ff"},{name:"HARD",range:[41,60],side:"表",col:"#ffe45c"},
     {name:"VERY HARD",range:[61,75],side:"裏",col:"#ff9f2e"},{name:"MASTER",range:[76,90],side:"裏",col:"#ff5268"},{name:"GOD / MAX",range:[91,101],side:"裏",col:"#fff3a1"}
   ];
   tiers.forEach((t,i)=>{
-    const x=40+(i%3)*176,y=138+Math.floor(i/3)*82;
+    const x=28+(i%3)*198,y=214+Math.floor(i/3)*74;
     let cleared=0;for(let lv=t.range[0];lv<=t.range[1];lv++)if((lc[String(lv)]||0)>0)cleared++;
     const total=t.range[1]-t.range[0]+1;
-    ctx.fillStyle=isMaxCleared?"rgba(24,17,4,0.86)":"#100f22";
-    ctx.fillRect(x,y,162,68);
-    ctx.strokeStyle=cleared>=total?t.col:(isMaxCleared?"#d4af37":"#514d7d");
-    ctx.lineWidth=2;ctx.strokeRect(x,y,162,68);
-    ctx.fillStyle=t.col;ctx.font="bold 12px 'Courier New', monospace";ctx.fillText(`[${t.side}] ${t.name}`,x+10,y+24,142);
-    ctx.fillStyle="#fff8d8";ctx.font="bold 18px 'Courier New', monospace";ctx.fillText(`${cleared} / ${total}`,x+10,y+50,142);
+    ctx.fillStyle="rgba(16,15,34,0.88)";ctx.fillRect(x,y,188,62);
+    ctx.strokeStyle=cleared>=total?t.col:"#514d7d";ctx.lineWidth=2;ctx.strokeRect(x,y,188,62);
+    ctx.fillStyle=t.col;ctx.font="bold 12px 'Courier New', monospace";ctx.fillText(`[${t.side}] ${t.name}`,x+10,y+22,168);
+    ctx.fillStyle="#fff8d8";ctx.font="bold 17px 'Courier New', monospace";ctx.fillText(`${cleared} / ${total}`,x+10,y+48,168);
   });
 }
 
@@ -1495,6 +1573,7 @@ document.addEventListener("keydown",e=>{
     if(game?.running){togglePause();return;}
   }
   if(e.code==="Space"||e.key===" "){
+    if(document.activeElement?.tagName==="INPUT"||document.activeElement?.tagName==="TEXTAREA")return;
     e.preventDefault();if(e.repeat)return;
     if($("resultDlg")?.open){$("rematchBtn")?.click();return;}
     if(["setupDlg","pauseDlg","soundDlg","homeConfirmDlg","feedbackDlg","cardDlg"].some(id=>$(id)?.open))return;
@@ -1508,14 +1587,24 @@ document.addEventListener("keydown",e=>{
 
 $("homeCpu").onclick=openSetup;
 $("homeTutorial").onclick=startTutorial;
-$("homeCard").onclick=()=>{drawClearCard();$("cardDlg").showModal();};
+$("homeCard").onclick=()=>{
+  if($("nicknameInput"))$("nicknameInput").value=getNickname();
+  drawClearCard();
+  $("cardDlg").showModal();
+};
+$("saveNicknameBtn").onclick=()=>{
+  const saved=setNickname($("nicknameInput")?.value||"");
+  if($("nicknameInput"))$("nicknameInput").value=saved;
+  SFX.play("slotStop");
+  drawClearCard();
+};
 $("closeCardBtn").onclick=()=>$("cardDlg").close();
 $("downloadCardBtn").onclick=()=>{
   drawClearCard();
   const canvas=$("clearCardCanvas");if(!canvas)return;
   try{
     const a=document.createElement("a");
-    a.download="TAITETO_CLEAR_CARD.png";
+    a.download=`TAITETO_CARD_${getNickname()}.png`;
     a.href=canvas.toDataURL("image/png");
     document.body.append(a);a.click();a.remove();
   }catch{alert("PNG保存に失敗しました。右クリックから画像を保存してください。");}
@@ -1538,16 +1627,22 @@ $("resultHomeBtn").onclick=goHome;
 $("resultShareBtn").onclick=async()=>{
   if(!game||tutorial.active)return;
   const level=cpuLevelNum;
-  const message=`🏆 タイテトでCPU LEVEL ${level}に勝利！
+  const message=`🏆 タイテトでCPU LEVEL ${level}に勝利！（${getNickname()}）
 スコアは${game.you.score}点、最大RENは${game.you.maxRen}、ミスは${game.you.miss}回。
 あなたもこの記録を超えられる？
 
 無料タイピングゲーム「タイテト」に挑戦！
 https://greanchikchik.github.io/TAITETO/
 #タイテト #タイピングゲーム`;
-  const xUrl="https://x.com/intent/post?text="+encodeURIComponent(message);
-  const win=window.open(xUrl,"_blank","noopener,noreferrer");
-  if(!win)location.href=xUrl;
+  try{
+    if(navigator.share){
+      await navigator.share({title:"タイテト 勝利！",text:message});
+    }else{
+      const xUrl="https://x.com/intent/post?text="+encodeURIComponent(message);
+      const win=window.open(xUrl,"_blank","noopener,noreferrer");
+      if(!win)location.href=xUrl;
+    }
+  }catch(err){if(err?.name!=="AbortError")alert("共有できませんでした。もう一度お試しください。");}
 };
 $("confirmHomeBtn").onclick=()=>{$("homeConfirmDlg").close();if(tick){clearInterval(tick);tick=null;}game.running=false;goHome();};
 $("cancelHomeBtn").onclick=()=>{$("homeConfirmDlg").close();if(game?.running){game.paused=true;$("pauseDlg").showModal();}};
@@ -1562,10 +1657,10 @@ function saveSoundSettings(){
   $("seToggle").textContent="SE: "+(AudioEngine.seEnabled?"ON":"OFF");
   $("volBtn").textContent="VOL: "+Math.round(AudioEngine.volumeLevel*100)+"%";
 }
-$("bgmToggle").onclick=()=>{AudioEngine.bgmEnabled=!AudioEngine.bgmEnabled;saveSoundSettings();if(AudioEngine.bgmEnabled&&game?.running&&!game.paused)AudioEngine.startBgm(game.fallMs);else AudioEngine.stopBgm();};
+$("bgmToggle").onclick=()=>{AudioEngine.bgmEnabled=!AudioEngine.bgmEnabled;saveSoundSettings();if(AudioEngine.bgmEnabled&&game?.running&&!game.paused)AudioEngine.startBgm(game.fallMs,cpuLevelNum);else AudioEngine.stopBgm();};
 $("seToggle").onclick=()=>{AudioEngine.seEnabled=!AudioEngine.seEnabled;saveSoundSettings();};
 $("volBtn").onclick=()=>{volIdx=(volIdx+1)%VOL_STEPS.length;AudioEngine.setVolumeLevel(VOL_STEPS[volIdx]);saveSoundSettings();};
-$("soundBgm").onchange=e=>{AudioEngine.bgmEnabled=e.target.checked;saveSoundSettings();};
+$("soundBgm").onchange=e=>{AudioEngine.bgmEnabled=e.target.checked;saveSoundSettings();if(AudioEngine.bgmEnabled&&game?.running&&!game.paused)AudioEngine.startBgm(game.fallMs,cpuLevelNum);else if(!AudioEngine.bgmEnabled)AudioEngine.stopBgm();};
 $("soundSe").onchange=e=>{AudioEngine.seEnabled=e.target.checked;saveSoundSettings();};
 $("soundVolume").oninput=e=>{AudioEngine.setVolumeLevel(Number(e.target.value)/100);saveSoundSettings();};
 $("soundClose").onclick=()=>$("soundDlg").close();
@@ -1657,7 +1752,7 @@ if(homeMascot){
 }
 resetGame();
 const hs=loadStats();
-$("homeRecord").textContent=`通算 ${hs.played||0}戦 ／ 最高 ${hs.cpuBestRen||0} REN`;
+$("homeRecord").textContent=`${getNickname()} ／ 通算 ${hs.played||0}戦 ／ 最高 ${hs.cpuBestRen||0} REN`;
 document.body.classList.add("home-open");
 </script>
 </body>
