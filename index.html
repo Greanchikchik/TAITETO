@@ -6,9 +6,11 @@
 <meta name="theme-color" content="#17152b">
 
 <!-- SEO / OGP / SNS -->
-<title>タイテト（TAITETO）｜無料タイピングゲーム・CPU対戦</title>
-<meta name="description" content="タイテト（TAITETO）は、CPUとタイピングで対戦できる無料タイピングゲーム。日本語のお題を入力してRENをつなぎ、レベル1から100までのCPUに挑戦しよう。">
-<meta name="robots" content="index, follow">
+<title>タイテト（TAITETO）｜無料ブラウザタイピングゲーム・CPU対戦</title>
+<meta name="description" content="タイテト（TAITETO）は、登録不要・無料で遊べるブラウザタイピングゲーム。日本語のお題を入力してRENをつなぎ、相殺システムやレベル1〜100・MAXのCPU対戦に挑戦しよう。">
+<meta name="keywords" content="タイテト,TAITETO,タイピングゲーム,無料タイピング,ブラウザゲーム,CPU対戦,ローマ字タイピング,相殺,REN">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="googlebot" content="index, follow">
 <link rel="canonical" href="https://greanchikchik.github.io/TAITETO/">
 <link rel="icon" type="image/png" sizes="512x512" href="https://greanchikchik.github.io/TAITETO/taiteto-icon.png">
 <link rel="shortcut icon" href="https://greanchikchik.github.io/TAITETO/favicon.ico" type="x-icon">
@@ -32,14 +34,41 @@
   "@context": "https://schema.org",
   "@type": "VideoGame",
   "name": "タイテト",
-  "alternateName": "TAITETO",
+  "alternateName": ["TAITETO", "タイテト 無料タイピングゲーム"],
   "url": "https://greanchikchik.github.io/TAITETO/",
-  "description": "日本語のお題を入力してCPUと対戦する無料タイピングゲーム。レベル1から100までのCPUに挑戦できます。",
+  "image": "https://greanchikchik.github.io/TAITETO/typeris-ogp.png",
+  "description": "日本語のお題を入力してCPUと対戦する無料ブラウザタイピングゲーム。チュートリアルや相殺システム、レベル1〜100・MAXのCPU対戦に対応。",
   "applicationCategory": "GameApplication",
-  "operatingSystem": "Windows、macOS（最新版のデスクトップブラウザを推奨）",
-  "genre": ["タイピングゲーム", "アクションゲーム"],
-  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
+  "operatingSystem": "Windows, macOS",
+  "browserRequirements": "JavaScript enabled. Desktop browser recommended.",
+  "genre": ["タイピングゲーム", "アクションゲーム", "対戦ゲーム"],
+  "playMode": ["SinglePlayer", "MultiPlayer"],
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY", "availability": "https://schema.org/InStock"},
+  "author": {"@type": "Organization", "name": "RYOKUKYOKU"},
   "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "タイテトは無料で遊べますか？",
+      "acceptedAnswer": {"@type": "Answer", "text": "はい、プレイ料金や会員登録は不要で、ブラウザからすぐにCPU対戦やチュートリアルを遊べます。"}
+    },
+    {
+      "@type": "Question",
+      "name": "おじゃまブロックはどうやって相殺しますか？",
+      "acceptedAnswer": {"@type": "Answer", "text": "攻撃ゲージを溜めて枠が青くなったタイミングで日本語のお題を入力すると、おじゃまを相殺できます。チュートリアルのSTEP 4でも練習できます。"}
+    },
+    {
+      "@type": "Question",
+      "name": "スマートフォンやかな入力には対応していますか？",
+      "acceptedAnswer": {"@type": "Answer", "text": "PCのローマ字入力（IMEオフ）を推奨しています。スマートフォンでのゲーム入力やかな入力は現在未対応です。"}
+    }
+  ]
 }
 </script>
 
@@ -592,10 +621,17 @@ body.tutorial-solo .player.cpu{display:none}
 
 <footer class="environment-footer" id="environmentFooter" aria-label="タイテトの紹介と動作環境">
   <h2>タイテト（TAITETO）とは</h2>
-  <p>タイテトは、画面に表示される日本語のお題を入力してCPUと競う、無料のタイピングゲームです。お題を次々に入力してRENをつなぎ、CPUに勝利しましょう。</p>
-  <p>CPUの強さはレベル1から100まで選べます。短いお題から長いお題までコースを選び、自分のタイピング速度と正確さに挑戦できます。プレイ料金や会員登録は不要です。</p>
-  <h2>遊び方</h2>
-  <p>ホーム画面から「CPU対戦」を選び、CPUレベルと文字数コースを設定して対戦を開始します。表示されたお題を入力し、正確に打ってRENをつなぎましょう。</p>
+  <p>タイテト（TAITETO）は、画面に表示される日本語のお題を入力してCPUと競う、無料ブラウザタイピングゲームです。お題を次々に入力してRENをつなぎ、ブロックを積み上げずにCPUへ勝利しましょう。</p>
+  <p>CPUレベルはLV.1からLV.100（さらにMAX）まで選択可能。SHORT・MEDIUM・LONGの文字数コースを組み合わせて、自分のタイピング速度・正確さ・判断力を試せます。会員登録や課金は不要です。</p>
+  <h2>遊び方・相殺システム・チュートリアル</h2>
+  <ul>
+    <li><strong>基本操作：</strong>ローマ字で直接入力してお題を消します。<strong>Space</strong>でハードドロップ、<strong>Backspace</strong>で1文字戻せます。</li>
+    <li><strong>青枠相殺：</strong>攻撃ゲージが溜まり、パネルや出題枠が<strong>青く光ったタイミング</strong>でお題を打ち切ると、おじゃまを相殺できます。</li>
+    <li><strong>チュートリアル：</strong>STEP 1〜3で基本入力とハードドロップ、STEP 4でスタックに混ざったおじゃまの青枠相殺、STEP 5でLV.1 CPUとの実戦を練習できます。</li>
+  </ul>
+  <h2>よくある質問（FAQ）</h2>
+  <p><strong>Q. 検索エンジンに登録できますか？</strong><br>A. 公開URL（<code>https://greanchikchik.github.io/TAITETO/</code>）をGoogle Search Consoleに登録し、<code>sitemap.xml</code>と<code>robots.txt</code>を配置することでインデックス登録を申請できます。</p>
+  <p><strong>Q. 記録やプレイヤーカードはどう保存されますか？</strong><br>A. ブラウザのローカルストレージに保存され、ニックネーム設定やPNGカード保存にも対応しています。</p>
   <h2>動作環境・対応状況</h2>
   <p><strong>CPU対戦：</strong>JavaScriptが有効な最新版のMicrosoft Edge / Google Chromeを推奨。PCではIMEをオフにして半角英数字でプレイしてください。</p>
   <p><strong>対人戦：</strong>現在は未実装です。フレンド対戦機能は今後のアップデートで実装予定です。ランダム対戦は提供していません。</p>
@@ -1346,10 +1382,20 @@ function advanceTutorialStep(nextStep){
     }else if(nextStep===3){
       $("feedback").textContent="Spaceで一気に落としてみよう";
     }else if(nextStep===4){
-      game.you.pending=Math.max(1,game.you.pending);
+      const garbageItem=()=>({word:"おじゃま",reading:"",extra:[],romas:[],typed:"",garbage:true,missCount:0});
+      const promptItems=(game.you.stack||[]).filter(it=>it&&!it.garbage).slice(0,2);
+      if(!promptItems.length)promptItems.push(makeItem(game.you.course));
+      game.you.pending=0;
+      game.you.garbageStunUntil=0;
+      game.you.stack=[
+        garbageItem(),
+        garbageItem(),
+        ...promptItems,
+        garbageItem()
+      ];
       game.you.atk=Math.max(0,every-1);
       tutorial.offsetDone=false;
-      $("feedback").textContent="予告が出た！打って相殺しよう";
+      $("feedback").textContent="枠が青くなってる！今お題を打てばおじゃまを相殺できるぞ！";
     }else if(nextStep===5){
       $("feedback").textContent="実戦スタート！";
     }
@@ -1391,7 +1437,7 @@ function updateTutorialUi(){
     1:"まずは1つ、そのまま打って消してみよう。",
     2:"もう1つ打って、上の攻撃ゲージを満タンにしよう。",
     3:"Spaceキーを押して、ブロックを一気に落としてみよう。",
-    4:"赤い予告（おじゃま）が出た！1つ打って打ち消そう。",
+    4:"スタックにおじゃまが混ざってる！枠が青くなっている今、お題を打っておじゃまを相殺しよう！",
     5:"LV.1のCPUと実戦！打って・落として・相殺しよう。"
   };
   $("tutorialStep").textContent=`STEP ${tutorial.step} / 5`;
@@ -1509,14 +1555,12 @@ function drawClearCard(){
   ctx.strokeStyle=isMaxCleared?"#fff3a1":pal.stroke;ctx.lineWidth=6;
   ctx.strokeRect(10,10,canvas.width-20,canvas.height-20);
 
-  // 左上：まるまるアイコン
   ctx.fillStyle=pal.bg;ctx.fillRect(28,28,88,88);
   ctx.strokeStyle=pal.stroke;ctx.lineWidth=3;ctx.strokeRect(28,28,88,88);
   ctx.fillStyle=pal.body;ctx.beginPath();ctx.arc(72,76,28,0,Math.PI*2);ctx.fill();
   ctx.fillStyle="#181633";ctx.fillRect(56,66,8,10);ctx.fillRect(80,66,8,10);
   ctx.fillStyle="#ff5268";ctx.fillRect(64,84,16,6);
 
-  // 名前・ランク
   ctx.fillStyle="#fff8d8";ctx.font="bold 30px 'Courier New', monospace";
   ctx.fillText(nickname,132,66,330);
   ctx.fillStyle="#c5c0df";ctx.font="bold 13px 'Courier New', monospace";
@@ -1527,7 +1571,6 @@ function drawClearCard(){
   ctx.font="bold 13px 'Courier New', monospace";ctx.fillText(rankInfo.title,608,94);
   ctx.textAlign="left";
 
-  // 実力サマリー4枚
   const maxLabel=isMaxCleared?"MAX":(maxLv?`LV.${maxLv}`:"-");
   const kpis=[
     {label:"MAX CLEAR",val:maxLabel,col:"#ffe45c"},
@@ -1543,7 +1586,6 @@ function drawClearCard(){
     ctx.fillStyle=k.col;ctx.font="bold 18px 'Courier New', monospace";ctx.fillText(k.val,x+10,y+50,120);
   });
 
-  // ティア別クリア状況
   const tiers=[
     {name:"EASY",range:[1,20],side:"表",col:"#8cff8c"},{name:"NORMAL",range:[21,40],side:"表",col:"#72d6ff"},{name:"HARD",range:[41,60],side:"表",col:"#ffe45c"},
     {name:"VERY HARD",range:[61,75],side:"裏",col:"#ff9f2e"},{name:"MASTER",range:[76,90],side:"裏",col:"#ff5268"},{name:"GOD / MAX",range:[91,101],side:"裏",col:"#fff3a1"}
