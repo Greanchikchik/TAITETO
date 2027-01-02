@@ -5,39 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17152b">
 
-<!-- SEO -->
+<!-- SEO / OGP / SNS -->
 <title>タイテト（TAITETO）｜無料タイピングゲーム・CPU対戦</title>
-<meta name="description" content="タイテト（TAITETO）は、CPUとタイピングで勝負する無料のタイピングゲーム！お題を素早く正確に入力してRENをつなぎ、タイピングバトルに挑戦しよう！">
+<meta name="description" content="タイテト（TAITETO）は、CPUとタイピングで対戦できる無料タイピングゲーム。日本語のお題を入力してRENをつなぎ、レベル1から100までのCPUに挑戦しよう。">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://greanchikchik.github.io/-_typris/">
-
-<!-- アイコン -->
 <link rel="canonical" href="https://greanchikchik.github.io/TAITETO/">
-
-<link rel="icon" type="image/png" sizes="512x512" href="taiteto-icon.png">
-<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-<link rel="apple-touch-icon" href="taiteto-icon.png">
-
-<meta property="og:image" content="https://greanchikchik.github.io/TAITETO/typeris-ogp.png">
-
-<meta name="twitter:image" content="https://greanchikchik.github.io/TAITETO/typeris-ogp.png">
-
-<!-- OGP -->
+<link rel="icon" type="image/png" sizes="512x512" href="https://greanchikchik.github.io/TAITETO/taiteto-icon.png">
+<link rel="shortcut icon" href="https://greanchikchik.github.io/TAITETO/favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="https://greanchikchik.github.io/TAITETO/taiteto-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="タイテト">
 <meta property="og:title" content="タイテト（TAITETO）｜無料タイピングゲーム">
-<meta property="og:description" content="CPUとタイピングで勝負！RENをつないで勝利を目指そう。無料で遊べるタイピングバトルゲーム、タイテト！">
-<meta property="og:url" content="https://greanchikchik.github.io/-_typris/">
-<meta property="og:image" content="https://greanchikchik.github.io/-_typris/typeris-ogp.png">
+<meta property="og:description" content="無料で遊べるタイピングゲーム、タイテト。日本語のお題を入力してRENをつなぎ、レベル1から100までのCPUに挑戦しよう！">
+<meta property="og:url" content="https://greanchikchik.github.io/TAITETO/">
+<meta property="og:image" content="https://greanchikchik.github.io/TAITETO/typeris-ogp.png">
 <meta property="og:image:width" content="1648">
 <meta property="og:image:height" content="928">
-
-<!-- SNS共有用 -->
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="タイテト（TAITETO）">
-<meta name="twitter:description" content="CPUとタイピングで勝負！無料のタイピングバトルゲーム！">
-<meta name="twitter:image" content="https://greanchikchik.github.io/-_typris/typeris-icon.png">
+<meta name="twitter:description" content="無料で遊べるタイピングゲーム、タイテト。日本語のお題を入力してCPUに挑戦しよう！">
+<meta name="twitter:image" content="https://greanchikchik.github.io/TAITETO/typeris-ogp.png">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "タイテト",
+  "alternateName": "TAITETO",
+  "url": "https://greanchikchik.github.io/TAITETO/",
+  "description": "日本語のお題を入力してCPUと対戦する無料タイピングゲーム。レベル1から100までのCPUに挑戦できます。",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Windows、macOS（最新版のデスクトップブラウザを推奨）",
+  "genre": ["タイピングゲーム", "アクションゲーム"],
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
+  "inLanguage": "ja"
+}
+</script>
 
 <!-- Google Search Console -->
 <meta name="google-site-verification" content="MIOQKohjiX26ru_2YLPwD84V-E94dD-nJdwOpsgzkhA">
@@ -208,6 +213,17 @@ dialog::backdrop{background:#050912cc}
 #fbSubmitBtn:disabled{background:#2d2a47;border-color:#5d5785;color:#8f89b5;cursor:not-allowed;box-shadow:none;opacity:.75}
 #fbSubmitBtn:not(:disabled){background:#b8294a;border-color:#ffe45c;color:#fff8d8}
 
+.home-socials{position:absolute;top:12px;right:18px;display:flex;gap:9px;z-index:5}
+.home-social-link{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border:2px solid #9187d5;background:#191735;color:#fff8d8;box-shadow:3px 3px #080718;text-decoration:none;transition:transform .12s ease,filter .12s ease}
+.home-social-link:hover{transform:translateY(-2px);filter:brightness(1.2)}
+.home-social-link svg{width:23px;height:23px;display:block}
+.home-social-link.x-link{font-family:Arial,sans-serif;font-size:25px;font-weight:800;letter-spacing:-2px}
+.home-social-link.note-link{font-family:Arial,sans-serif;font-size:16px;font-weight:900;letter-spacing:-1px}
+.home-social-link.youtube-link{color:#ff4058}
+@media(max-width:680px){.home-socials{top:8px;right:10px;gap:6px}.home-social-link{width:36px;height:36px}.home-social-link svg{width:20px;height:20px}.home-social-link.x-link{font-size:22px}.home-social-link.note-link{font-size:14px}.home-screen{padding-top:58px}}
+.result-share{background:#1769aa;border:3px solid #9be8ff;color:#fff8d8;padding:12px 20px;font-weight:900}
+.result-share[hidden]{display:none}
+.result-summary{margin:4px auto 10px;max-width:520px;line-height:1.8;font-weight:800;color:#fff8d8;text-align:center}
 .home-screen{max-width:1040px;margin:22px auto;padding:24px 18px;position:relative;z-index:2;text-align:center;min-height:calc(100vh - 100px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 .home-title{font-size:clamp(30px,6vw,64px);line-height:1.05;letter-spacing:2px;color:#ffe45c;text-shadow:4px 4px #a52b49,7px 7px #080718,-2px -2px #fff8d8;font-weight:1000}
 .home-sub{color:#9be8ff;letter-spacing:4px;font-size:12px}
@@ -299,8 +315,15 @@ body.tutorial-solo .player.cpu{display:none}
 <div id="renMilestone" class="ren-milestone"></div>
 
 <section class="home-screen" id="homeScreen">
+  <nav class="home-socials" aria-label="公式SNS">
+    <a class="home-social-link youtube-link" href="https://www.youtube.com/@ryokukyoku_music" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+    </a>
+    <a class="home-social-link x-link" href="https://x.com/grean_chikchik" target="_blank" rel="noopener noreferrer" aria-label="X">𝕏</a>
+    <a class="home-social-link note-link" href="https://note.com/ryokukyoku" target="_blank" rel="noopener noreferrer" aria-label="note">note</a>
+  </nav>
   <div class="home-sub">RYOKUKYOKU PRESENTS</div>
-  <div class="home-title">REN!<br>TYPERIS</div>
+  <div class="home-title">タイテト</div>
   <div class="home-stage">
     <div>
       <img class="mascot" id="homeMascotImg" src="ryokukyoku_open.webp" alt="まるまる" title="タップで色変更" data-mascot-state="open" onerror="this.onerror=null;this.src=mascotDataUrl('open',charaColorKey);">
@@ -496,13 +519,14 @@ body.tutorial-solo .player.cpu{display:none}
 
 <dialog id="resultDlg" class="pixel-dialog">
   <div class="result-layout">
-    <div class="result-verdict" id="resultVerdict">WIN!</div>
+    <div class="result-verdict" id="resultVerdict">タイテト 勝利！</div>
     <img class="pause-mascot" id="resultMascot" src="ryokukyoku_open.webp" alt="まるまる" data-mascot-state="open" onerror="this.onerror=null;this.src=mascotDataUrl('open',charaColorKey);">
     <div class="result-stats">
-      <div><b id="resultScore">0</b><small>SCORE</small></div>
-      <div><b id="resultRen">0</b><small>MAX REN</small></div>
-      <div><b id="resultMiss">0</b><small>MISS</small></div>
+      <div><b id="resultScore">0</b><small>スコア</small></div>
+      <div><b id="resultRen">0</b><small>最大REN</small></div>
+      <div><b id="resultMiss">0</b><small>ミス</small></div>
     </div>
+    <p id="resultSummary" class="result-summary" aria-live="polite"></p>
     <p id="resultHistory" class="muted"></p>
     <div class="setup-actions">
       <button class="big-action" id="rematchBtn" data-mode="battle">
@@ -510,6 +534,7 @@ body.tutorial-solo .player.cpu{display:none}
         <kbd class="keycap">Space</kbd>
       </button>
       <button class="secondary-action" id="resultHomeBtn">ホームへ戻る</button>
+      <button class="result-share" id="resultShareBtn" type="button" hidden>𝕏で共有</button>
     </div>
   </div>
 </dialog>
@@ -561,11 +586,18 @@ body.tutorial-solo .player.cpu{display:none}
   </div>
 </dialog>
 
-<footer class="environment-footer" id="environmentFooter" aria-label="動作環境">
-  <h2>動作環境</h2>
+<footer class="environment-footer" id="environmentFooter" aria-label="タイテトの紹介と動作環境">
+  <h2>タイテト（TAITETO）とは</h2>
+  <p>タイテトは、画面に表示される日本語のお題を入力してCPUと競う、無料のタイピングゲームです。お題を次々に入力してRENをつなぎ、CPUに勝利しましょう。</p>
+  <p>CPUの強さはレベル1から100まで選べます。短いお題から長いお題までコースを選び、自分のタイピング速度と正確さに挑戦できます。プレイ料金や会員登録は不要です。</p>
+  <h2>遊び方</h2>
+  <p>ホーム画面から「CPU対戦」を選び、CPUレベルと文字数コースを設定して対戦を開始します。表示されたお題を入力し、正確に打ってRENをつなぎましょう。</p>
+  <h2>動作環境・対応状況</h2>
   <p><strong>CPU対戦：</strong>JavaScriptが有効な最新版のMicrosoft Edge / Google Chromeを推奨。PCではIMEをオフにして半角英数字でプレイしてください。</p>
-  <p><strong>対人対戦：</strong>現在は未実装です。将来のアップデートで対応予定です。</p>
-  <p><strong>スマートフォン：</strong>画面表示には対応していますが、画面内キーボードでのゲーム入力は未対応です。</p>
+  <p><strong>対人戦：</strong>現在は未実装です。フレンド対戦機能は今後のアップデートで実装予定です。ランダム対戦は提供していません。</p>
+  <p><strong>スマートフォン：</strong>画面表示には対応していますが、スマートフォンでのゲーム入力は現在未対応です。</p>
+  <p><strong>入力方式：</strong>現在はローマ字入力に対応しています。かな入力への対応は今後検討します。</p>
+  <p>公式情報：<a href="https://www.youtube.com/@ryokukyoku_music" target="_blank" rel="noopener noreferrer">YouTube</a> ／ <a href="https://x.com/grean_chikchik" target="_blank" rel="noopener noreferrer">X</a> ／ <a href="https://note.com/ryokukyoku" target="_blank" rel="noopener noreferrer">note</a></p>
 </footer>
 
 <script>
@@ -806,7 +838,7 @@ function setCue(text,cls){
   main.textContent=text;main.style.animation="none";scan.style.animation="none";
   requestAnimationFrame(()=>requestAnimationFrame(()=>{main.style.animation="";scan.style.animation="";}));
 }
-function newSide(course="normal"){return{course,stack:Array.from({length:5},()=>makeItem(course)),fall:null,ren:0,maxRen:0,score:0,miss:0,atk:0,pending:0,garbageStunUntil:0,queue:makeItem(course),dead:false,_cpuItemKey:"",_cpuReactionLeft:0,_cpuNextStepMs:0};}
+function newSide(course="normal"){return{course,stack:[],fall:null,ren:0,maxRen:0,score:0,miss:0,atk:0,pending:0,garbageStunUntil:0,queue:makeItem(course),dead:false,_cpuItemKey:"",_cpuReactionLeft:0,_cpuNextStepMs:0};}
 function clearTensionAndDanger(){
   document.body.classList.remove("tension-warn","tension-danger","tension-critical");
   $("youPanel").classList.remove("danger","hit","ren-burst","ime-warn","offset-mode");
@@ -863,7 +895,7 @@ function startBattle(){
   if(!game.cpu.fall)spawn(game.cpu);
   $("youCharaImg").src=mascotDataUrl("open",charaColorKey);
   $("cpuCharaImg").src=mascotDataUrl("open","sky");
-  $("feedback").textContent="直接入力でスタート";
+  $("feedback").textContent="";
   SFX.play("start");AudioEngine.startBgm(game.fallMs);
   if(tick)clearInterval(tick);tick=setInterval(loop,50);render();
 }
@@ -903,7 +935,7 @@ function updateActiveGarbage(key,now=performance.now()){
 
   if(!s.garbageStunUntil){
     s.garbageStunUntil=now+stunMs;
-    if(key==="you")$("feedback").textContent="おじゃま硬直中…相殺だ！";
+    if(key==="you"&&tutorial.active)$("feedback").textContent="おじゃま硬直中…相殺だ！";
     return true;
   }
 
@@ -911,13 +943,12 @@ function updateActiveGarbage(key,now=performance.now()){
     s.stack.shift();
     if(s.stack[0]?.garbage){
       s.garbageStunUntil=now+stunMs;
-      if(key==="you")$("feedback").textContent="おじゃま解除中…";
+      if(key==="you"&&tutorial.active)$("feedback").textContent="おじゃま解除中…";
       return true;
     }
     s.garbageStunUntil=0;
-    if(!s.stack.length)s.stack.push(makeItem(s.course));
     if(!s.fall)spawn(s);
-    if(key==="you"){$("feedback").textContent="おじゃま解除！";SFX.play("clear");}
+    if(key==="you"){if(tutorial.active)$("feedback").textContent="おじゃま解除！";SFX.play("clear");}
     return false;
   }
   return true;
@@ -942,7 +973,6 @@ function cancelGarbage(side,amount){
     }
     side.stack=nextStack;
     if(!side.stack[0]?.garbage)side.garbageStunUntil=0;
-    if(!side.stack.length)side.stack.push(makeItem(side.course));
   }
   return {pendingCancel,stackCanceled,rem};
 }
@@ -983,11 +1013,10 @@ function loop(){
 function validPrefix(item,typed){return item.romas.some(r=>r.startsWith(typed))||(typed.endsWith("n")&&item.romas.some(r=>r.startsWith(typed.slice(0,-1)+"nn")));}
 function missItem(side,item,who){
   SFX.play("miss");side.miss++;item.missCount=(item.missCount||0)+1;side.ren=0;
-  if(who==="you")$("feedback").textContent=`MISS ${item.missCount}/3`;
+  if(who==="you"&&!tutorial.active)$("feedback").textContent=`MISS ${side.miss}`;
   $(who+"Panel").classList.add("hit");setTimeout(()=>$(who+"Panel").classList.remove("hit"),280);
   if(item.missCount>=3){
     side.stack.shift();
-    if(!side.stack.length)side.stack.push(makeItem(side.course));
     if(!(who==="you"&&tutorial.active&&tutorial.step<4)){
       side.pending++;
       if(who==="you"&&tutorial.active)tutorial.offsetDone=false;
@@ -996,18 +1025,17 @@ function missItem(side,item,who){
   render();
 }
 function getActiveTypeTarget(side){
-  if(!side.stack.length)side.stack.push(makeItem(side.course));
+  if(!side.stack.length)return null;
   if(side.stack[0]&&!side.stack[0].garbage)return {item:side.stack[0],index:0};
   const idx=side.stack.findIndex(it=>it&&!it.garbage);
   if(idx!==-1)return {item:side.stack[idx],index:idx};
-  const fresh=makeItem(side.course);
-  side.stack.push(fresh);
-  return {item:fresh,index:side.stack.length-1};
+  return null;
 }
 function keyInput(k,isComposing=false){
   if(!game?.running||game.paused||game.you.dead)return;
   if(isComposing||k==="Process"){$("youPanel").classList.add("ime-warn");return;}
   const target=getActiveTypeTarget(game.you);
+  if(!target)return;
   const item=target.item;
   if(k==="Backspace"){item.typed=item.typed.slice(0,-1);SFX.play("type");render();return;}
   if(k==="Unidentified")return;
@@ -1026,8 +1054,8 @@ function clearItem(s,who,targetIdx=0){
   }else if(s.stack.length>0){
     s.stack.shift();
   }
-  if(!s.stack.length)s.stack.push(makeItem(s.course));
   s.ren++;s.maxRen=Math.max(s.maxRen,s.ren);
+  if(who==="you"&&!tutorial.active)$("feedback").textContent=`REN ${s.ren}`;
   s.score+=10+Math.min(s.ren,60);s.atk++;
   if(who==="you"&&(s.ren===10||s.ren===25||s.ren===50)){
     const el=$("renMilestone");if(el){el.textContent=s.ren+" REN!";el.classList.remove("show");void el.offsetWidth;el.classList.add("show");}
@@ -1042,7 +1070,7 @@ function clearItem(s,who,targetIdx=0){
     const totalCanceled=pendingCancel+stackCanceled;
     if(totalCanceled>0){
       didOffset=true;
-      if(who==="you")$("feedback").textContent=`相殺！おじゃま -${totalCanceled}`;
+      if(who==="you"&&tutorial.active)$("feedback").textContent=`相殺！おじゃま -${totalCanceled}`;
     }
     if(rem>0){const target=who==="you"?"cpu":"you";game[target].pending+=rem;if(who==="you")SFX.play("attack");}
   }
@@ -1071,13 +1099,13 @@ function clearItem(s,who,targetIdx=0){
   }
 }
 function cpuAct(dt){
-  const s=game.cpu;if(!s||s.dead||!s.stack.length)return;
+  const s=game.cpu;if(!s||s.dead)return;
   if(tutorial.active&&tutorial.step<5)return;
 
   const spec=cpuSpec(cpuLevelNum);
   const isGod=!spec.isMax&&cpuLevelNum>=91;
   const target=getActiveTypeTarget(s);
-  const item=target.item;
+  const item=target?.item||null;
 
   const itemKey=item?`${item.word}|${s.stack.length}|${s.pending}`:"";
   if(itemKey!==s._cpuItemKey){
@@ -1191,8 +1219,13 @@ function endGame(winner){
   }else{
     rematchBtn.textContent=wasTutorial?"もう一度チュートリアル":"もう一度対戦";
   }
-  $("resultVerdict").textContent=wasTutorial?(winner==="you"?"練習クリア！":"練習失敗！"):(winner==="you"?"YOU WIN":"YOU LOSE");
+  $("resultVerdict").textContent=wasTutorial?(winner==="you"?"練習クリア！":"練習失敗！"):(winner==="you"?"タイテト 勝利！":"タイテト 敗北…");
   $("resultScore").textContent=game.you.score;$("resultRen").textContent=game.you.maxRen;$("resultMiss").textContent=game.you.miss;
+  const resultSentence=winner==="you"
+    ? `CPU LEVEL ${cpuLevelNum} クリア！`
+    : `CPU LEVEL ${cpuLevelNum} に挑戦しました。次の勝利を目指そう！`;
+  const summaryEl=$("resultSummary");if(summaryEl)summaryEl.textContent=wasTutorial?"練習おつかれさま！":resultSentence;
+  const shareBtn=$("resultShareBtn");if(shareBtn)shareBtn.hidden=!(winner==="you"&&!wasTutorial);
   const st=loadStats();
   $("resultHistory").textContent=wasTutorial?"チュートリアルは記録されません":`通算 ${st.played}戦 ／ 最高 ${st.cpuBestRen} REN ／ このLV突破 ${st.levelClears[String(cpuLevelNum)]||0}回`;
   const gen=gameGeneration;
@@ -1238,7 +1271,8 @@ function renderSide(key){
     const cell=stack.children[Math.max(0,14-Math.floor(s.fall.y*14))];
     if(cell){cell.classList.add("falling");cell.textContent=s.fall.item.garbage?"■":s.fall.item.word;}
   }
-  const cur=getActiveTypeTarget(s).item;
+  const activeTarget=getActiveTypeTarget(s);
+  const cur=activeTarget?.item||null;
   const hasGarbageTop=!!(s.stack[0]&&s.stack[0].garbage);
   if(key==="you"){
     $("nowWord").textContent=cur?(hasGarbageTop?`■ ${cur.word}`:cur.word):"---";
@@ -1352,6 +1386,7 @@ function updateSetupLabels(){
   }
 }
 function goHome(){
+  if($("resultShareBtn"))$("resultShareBtn").hidden=true;
   tutorial.active=false;restoreTutorialCpuLevel();updateTutorialUi();
   if(game?.running&&game.paused){$("pauseDlg").close();$("homeConfirmDlg").showModal();return;}
   if(tick){clearInterval(tick);tick=null;}
@@ -1500,6 +1535,20 @@ $("rematchBtn").onclick=()=>{
   resetGame();beginCountdown();
 };
 $("resultHomeBtn").onclick=goHome;
+$("resultShareBtn").onclick=async()=>{
+  if(!game||tutorial.active)return;
+  const level=cpuLevelNum;
+  const message=`🏆 タイテトでCPU LEVEL ${level}に勝利！
+スコアは${game.you.score}点、最大RENは${game.you.maxRen}、ミスは${game.you.miss}回。
+あなたもこの記録を超えられる？
+
+無料タイピングゲーム「タイテト」に挑戦！
+https://greanchikchik.github.io/TAITETO/
+#タイテト #タイピングゲーム`;
+  const xUrl="https://x.com/intent/post?text="+encodeURIComponent(message);
+  const win=window.open(xUrl,"_blank","noopener,noreferrer");
+  if(!win)location.href=xUrl;
+};
 $("confirmHomeBtn").onclick=()=>{$("homeConfirmDlg").close();if(tick){clearInterval(tick);tick=null;}game.running=false;goHome();};
 $("cancelHomeBtn").onclick=()=>{$("homeConfirmDlg").close();if(game?.running){game.paused=true;$("pauseDlg").showModal();}};
 
